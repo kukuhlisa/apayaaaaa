@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEHE</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="form">
+    <h2>Aku Jawab Disini Aja Yaa</h2>
+    <input type="text" id="nama" placeholder="Nama kamu">
+    <br><br>
+    <button onclick="mulai()">Lanjutkan</button>
+</div>
+
+<div class="marquee" id="marqueeBox" style="display:none;">
+    <span id="marqueeText"></span>
+</div>
+
+<div id="teks" style="display:none;"></div>
+
+<script>
+let i = 0;
+let pesan = [];
+
+function mulai() {
+    const nama = document.getElementById("nama").value;
+
+    if (nama === "") {
+        alert("Nama tidak boleh kosong");
+        return;
+    }
+
+    document.getElementById("form").style.display = "none";
+    document.getElementById("marqueeBox").style.display = "block";
+    document.getElementById("teks").style.display = "block";
+
+    pesan = [
+        `kamu yakin, ${nama} ??`,
+        `kamu pasti udah tahu, aku...`,
+        `tapi ${nama}, jujur aku di umur segini mikirnya sebisa mungkin sampai ke jangkauan masa depan`,
+        `kalo kamu masih mikir mau buat ganti-ganti cewe aku gamau🥺`,
+        `tapi kalo kamu enggak buat ganti-ganti cewe aku mau...`,
+        `aku pengen punya hubungan yang bener-bener positif dan jelas`,
+        `dan bisa support aku terus dan bisa buat rumah buat aku...`,
+        `udah ituuu jawabankuuu jadi kamu balik jawab di whatsapp yahhh`,
+        
+    ];
+
+    document.getElementById("marqueeText").innerText =
+        `Halo ${nama}, ini jawabannya yaa`;
+
+    setInterval(() => {
+        document.getElementById("teks").innerText = pesan[i];
+        i = (i + 1) % pesan.length;
+    }, 4000);
+}
+</script>
+
+</body>
+</html>
